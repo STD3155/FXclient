@@ -5,6 +5,7 @@ export const defaultSettings = Object.freeze({
   displayTickNumber: true,
   useFullscreenMode: false,
   hoveringTooltip: true,
+  smoothShipMovement: true,
   applyRecommendedTerritorialSettings: true,
   realisticNames: false,
   playerStatsMode: "both",

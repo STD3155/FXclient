@@ -5,10 +5,7 @@ export default (/** @type {import('../modUtils.js').default} */ modUtils) => {
     const dictionary = getAutoExpandBindings(modUtils);
     // Plan the opening around territorial income; all automatic sends share
     // a cooldown, including correction and bot attacks.
-    insertCode(`function n0() {
-        b2.ed();
-        aH.ed();
-        ao.ed();
+    insertCode(`
         /* here */
         af.ed();
         b5.ed();
@@ -37,8 +34,7 @@ export default (/** @type {import('../modUtils.js').default} */ modUtils) => {
         u.ed();
         bX.eQ.ed();
         bC.ed();
-        bi.ed();
-        }`, `if (__fx.economicAttack.isArmed()) __fx.autoExpand.update(bi.kj(), bi.aCo);
+        bi.ed();`, `if (__fx.economicAttack.isArmed()) __fx.autoExpand.update(bi.kj(), bi.aCo);
         if (__fx.economicAttack.isArmed() && !aE.ha && !aE.isObserver && !aN.hb && bD.gn.hc(1) && bD.gn.hd(aE.fB)
             && __fx.autoExpand.canPlan(bi.kj())
             && (bi.kj() >= __fx.autoExpand.openingEndTick

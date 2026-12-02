@@ -1,5 +1,4 @@
-import versionData from '../version.json';
-const { version, lastUpdated, isSignificant } = versionData;
+import { version, lastUpdated, isSignificant } from '../version.js';
 
 import settingsManager from './settings.js';
 import { clanFilter, leaderboardFilter } from "./clanFilters.js";
@@ -24,6 +23,7 @@ import economicAttack from './economicAttack.js';
 import autoExpand from './autoExpand.js';
 import passwordReset from './passwordReset.js';
 import savedAccounts from './savedAccounts.js';
+import shipSmoothing from './shipSmoothing.js';
 
 window.__fx = window.__fx || {};
 const __fx = window.__fx;
@@ -61,5 +61,6 @@ __fx.economicAttack = economicAttack;
 __fx.autoExpand = autoExpand;
 __fx.passwordReset = passwordReset;
 __fx.savedAccounts = savedAccounts;
+__fx.shipSmoothing = shipSmoothing;
 
 console.log('Successfully loaded FX Client');

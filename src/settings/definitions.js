@@ -3,7 +3,7 @@ import { LobbyReminderRulesInput } from "../lobbyReminderRulesInput.js";
 import notifications from "../notifications.js";
 import { clearClientCache } from "../clientCache.js";
 import winCounter from "../winCounter.js";
-import versionData from "../../version.json";
+import { version } from "../../version.js";
 import { displayChangelog } from "../changelog.js";
 import {
   createButton,
@@ -34,7 +34,7 @@ async function clearCacheAndReload() {
 
 function createFooter(container) {
   const versionInfo = document.createElement("p");
-  versionInfo.textContent = `FX Client v${versionData.version}`;
+  versionInfo.textContent = `FX Client v${version}`;
   const links = document.createElement("p");
   links.innerHTML = `<a href="https://discord.gg/dyxcwdNKwK" target="_blank">Discord server</a> |
     <a href="https://github.com/fxclient/FXclient#readme">Github repository</a>`;
@@ -79,13 +79,19 @@ export function createSettingsDefinitions({ customQuickEmojis, applyPreset }) {
       for: "smoothUI",
       type: "checkbox",
       label: "Smoother UI style",
-      note: "Softer lines, rounded boxes, fading pages and buttons, thin scrollbars, a cleaner multiplayer lobby and a matching in-game HUD."
+      note: "Softer lines, rounded boxes, fading pages and buttons, thin scrollbars, a cleaner multiplayer lobby and a matching in-game HUD, stats page, exit menu and popups."
+    },
+    {
+      for: "smoothShipMovement",
+      type: "checkbox",
+      label: "Smooth ship movement",
+      note: "Smooths ship movement between game ticks."
     },
     {
       for: "applyRecommendedTerritorialSettings",
       type: "checkbox",
       label: "Recommended territorial settings",
-      note: "Sets Resolution to Very High, Minimum Font Size to Very Small, Text Rendering Speed to Fast, Place Balance Above to On, and Large UI off. Turn this off to keep your own territorial settings."
+      note: "Sets Resolution to Very High, Minimum Font Size to Very Small, Text Rendering Speed to Fast, and Place Balance Above to On. Turn this off to keep your own territorial settings."
     },
     { for: "realisticNames", type: "checkbox", label: "Realistic Bot Names" },
     component(customQuickEmojis, "custom quick emojis"),
